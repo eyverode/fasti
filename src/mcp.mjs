@@ -1,7 +1,7 @@
 // MCP de Fasti sobre HTTP, sin sesiones: sirve a los clientes de 2026-07-28 y a los que aún saludan con `initialize`.
 import { entiende } from './cuando.mjs';
 import { zonaValida, DIA } from './horas.mjs';
-const ACTUAL = '2026-07-28', ANTERIORES = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], QUIEN = { name: 'fasti', title: 'Fasti', version: '1.0.0' };
+const ACTUAL = '2026-07-28', ANTERIORES = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], QUIEN = { name: 'fasti', title: 'Fasti', version: '1.0.1' };
 const GUIA = 'Agenda de Fasti: ver horas libres, reservar, cambiar y cancelar llamadas. Pasa en `cuando` lo que dijo la persona, tal cual («mañana a las 3», «el lunes por la tarde», «lo antes posible»): el servidor sabe qué día es hoy. Si pide una hora concreta y está ocupada, no se reserva nada y se devuelven las más cercanas. Di siempre la hora que quedó y guarda el enlace de la cita: sirve para cambiarla o cancelarla.';
 
 const texto = (description, mas = {}) => ({ type: 'string', description, ...mas });

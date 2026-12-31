@@ -18,6 +18,8 @@ export function entiende(texto, zona, ahora = Date.now()) {
   if (/ (no|not|menos el|excepto|salvo|except|o el|o la|or) /.test(s)) return null;
 
   const hoy = Date.parse(fechaEn(ahora, zona)), dia = (n) => new Date(hoy + n * DIA).toISOString().slice(0, 10), saca = (re) => { const m = s.match(re); if (m) s = s.replace(re, ' '); return m; };
+  // «half past 3» y «quarter to 4» se leen como «at 3 y media» y «at 4 menos cuarto».
+  s = s.replace(/ (?:at )?(?:a )?(half past|quarter (?:past|after|to)) (\w+)(?= )/g, (_, x, n) => ` at ${n} ${{ half: 'y media', to: 'menos cuarto' }[x === 'half past' ? 'half' : x.slice(8)] ?? 'y cuarto'}`).replace(/ (after|from|before|between|and|to) at /g, ' $1 ');
   for (const [p, n] of Object.entries(NUM)) s = s.replace(new RegExp(` ${p}(?= )`, 'g'), (m, i) => (n > 1 || / (a la|at)$/.test(s.slice(0, i)) ? ` ${n}` : m));
   if (saca(/ (lo antes posible|lo mas pronto posible|cuanto antes|la primera hora libre|primer hueco|primer cupo|proximo cupo|as soon as possible|asap|earliest|first available) /) && !s.trim()) return { desde: ahora, hasta: ahora + 90 * DIA };
   const lapso = saca(/ (?:en|dentro de|in) (\d{1,3}) (minutos?|min|horas?|hours?|minutes?) /);

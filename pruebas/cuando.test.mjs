@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import { entiende } from '../src/cuando.mjs';
 // Jueves 31 de diciembre de 2026, 10:00 en Bogotá.
 const Z = 'America/Bogota', AHORA = Date.parse('2026-12-31T15:00Z'), b = (ms) => new Date(ms - 5 * 36e5).toISOString().slice(0, 16);
@@ -12,3 +13,13 @@ for (const [t, r] of Object.entries({
 })) test(`entiende «${t}»`, () => assert.equal(dice(t), r));
 test('lo antes posible busca desde ahora', () => { assert.equal(entiende('lo antes posible', Z, AHORA).desde, AHORA); assert.equal(entiende('ASAP', Z, AHORA).desde, AHORA); });
 for (const t of ['', 'cuando quieras', 'el martes no', 'lunes o martes a las 3', 'el lunes o el martes', 'martes 6 de enero', '31 de febrero a las 10', 'mañana a las 25', 'mañana a las 3 cancela todo', '5/1 a las 3', 'borra la agenda', 'good morning', 'morning or afternoon']) test(`no adivina «${t}»`, () => assert.equal(dice(t), null));
+for (const [t, r] of Object.entries({
+  'tomorrow at half past 3': '2027-01-01T15:30', 'half past one tomorrow': '2027-01-01T13:30', 'quarter past 10 tomorrow': '2027-01-01T10:15', 'tomorrow at a quarter to four': '2027-01-01T15:45', 'after half past 3 tomorrow': '2027-01-01T15:30/2027-01-02T00:00',
+})) test(`entiende «${t}»`, () => assert.equal(dice(t), r));
+for (const t of ['half past tomorrow', 'tomorrow at half past 25', 'tomorrow at half 3']) test(`no adivina «${t}»`, () => assert.equal(entiende(t, Z, AHORA), null));
+test('las frases que prometen los README se entienden', () => {
+  for (const [f, re] of [['README.md', /Understands (.+)/], ['README-ES.md', /Entiende (.+)/]]) {
+    const frases = [...readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').match(re)[1].matchAll(/[“«]([^”»]+)[”»]/g)].map((x) => x[1]);
+    assert.ok(frases.length >= 4); for (const t of frases) assert.ok(entiende(t, Z, AHORA), t);
+  }
+});

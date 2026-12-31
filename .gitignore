@@ -1,0 +1,9 @@
+.dev.vars
+agenda.db*
+.wrangler/
+node_modules/
+.firebase/
+*.zip
+graphify-out/
+marca/competencia.md
+marca/propuestas/

@@ -1,0 +1,12 @@
+{
+  // Reservas y MCP de Fasti. La web está en Firebase (firebase.json).
+  // Secretos, con `wrangler secret put`: CLAVE (32 caracteres al azar), DUENO (correo que entra al panel) y FORMSPREE (formulario de avisos).
+  "name": "fasti",
+  "account_id": "e85a6a12c5bb1629075531e49d87cf6e",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "LIBRO", "class_name": "Libro" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Libro"] }],
+  "vars": { "SITIO": "https://fastihq.web.app", "FIREBASE": "fastihq" }
+}

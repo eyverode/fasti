@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fasti</title>
+<style>
+@font-face{font-family:A;src:url(../../publico/albert-sans.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#171210;font-family:A;letter-spacing:-.045em;color:#fff}
+section{position:absolute;inset:0;overflow:hidden}.abs{position:absolute;white-space:nowrap}
+#chat{background:#171210}#stack{position:absolute;inset:0;transform-origin:50% 100%}.bub{position:absolute;padding:30px 48px 34px;border-radius:52px;font-weight:700;font-size:78px;line-height:1.05;white-space:nowrap}.l{left:150px;background:#352a27;border-bottom-left-radius:14px;transform-origin:0 100%}.r{right:150px;background:#f6eeec;color:#1c1210;border-bottom-right-radius:14px;transform-origin:100% 100%}
+#cal{background:#a3201a;z-index:2}#zones{z-index:2}#ai{z-index:3}#field{left:96px;top:92px;width:1120px;height:150px;border-radius:38px;background:#fff;color:#1c1210;display:flex;align-items:center;gap:30px;padding:0 48px;font-size:80px;font-weight:800}#field small{font-size:38px;font-weight:600;color:#665d5a;letter-spacing:-.02em}#caret{width:6px;height:82px;border-radius:3px;background:#a3201a;margin-left:-22px}
+#cap1{left:96px;top:290px;font-size:150px;font-weight:900;letter-spacing:-.062em}
+.day{position:absolute;width:270px;height:176px;border-radius:26px;padding:20px 24px;color:#ffffff66}.day b{position:absolute;left:24px;bottom:22px;font-size:92px;line-height:.8;font-weight:500;letter-spacing:-.06em}.day small{font-size:25px;font-weight:600;letter-spacing:-.02em}.day.o{background:#f0cfca;color:#5c0f0b}.day.o b{font-weight:900}
+#pick{background:#fff;color:#a3201a;overflow:hidden}#pick i{position:absolute;right:26px;bottom:22px;font:800 31px/1 A;letter-spacing:-.03em}#pick b{font-weight:900}
+.clock{position:absolute;overflow:visible}.clock .tick{stroke:currentColor;stroke-width:1.6}.clock :is(.h,.m){fill:var(--c,currentColor)}
+#zones{background:#fff;color:#1c1210}.half{position:absolute;inset:0 0 auto 0;height:540px}.half .big{position:absolute;left:720px;top:140px;font-size:236px;line-height:.9;font-weight:900;letter-spacing:-.065em;white-space:nowrap}.half .who{position:absolute;left:732px;top:372px;font-size:52px;font-weight:600;white-space:nowrap;letter-spacing:-.03em}
+#ai{background:#f7f7f5;color:#1c1210}#me{right:120px;top:118px;background:#a3201a;color:#fff;font-size:86px;font-weight:700;padding:42px 60px 48px;border-radius:64px 64px 16px 64px;transform-origin:100% 100%}#it{left:120px;top:420px;width:1600px;height:470px;background:#fff;border-radius:64px 64px 64px 16px;transform-origin:0 100%;box-shadow:0 40px 90px -50px #5c0f0b80}#it .t{position:absolute;left:470px;white-space:nowrap}
+#end{background:#a3201a}
+</style>
+<section id="chat"><div id="stack"></div></section>
+<section id="cal"><div class="abs" id="field"><small>When?</small><span id="typed"></span><i id="caret"></i></div><div class="abs" id="cap1">Say when.</div><div id="grid"></div></section>
+<section id="zones"><div class="half" id="hA"><div class="big"></div><div class="who">You, Bogotá</div></div><div class="half" id="hB" style="top:540px"><div class="big"></div><div class="who">Ana, Madrid</div></div><div class="abs" id="line" style="left:0;right:0;top:540px;height:0"></div></section>
+<section id="ai"><div class="abs" id="me"></div><div class="abs" id="it"><div class="t" id="it1" style="top:84px;font-size:104px;font-weight:900;letter-spacing:-.06em">Booked.</div><div class="t" id="it2" style="top:216px;font-size:58px;font-weight:700">Wednesday, January 13</div><div class="t" id="it3" style="top:288px;font-size:58px;font-weight:700;color:#665d5a">10:00 AM for you, 4:00 PM for Ana</div></div></section>
+<section id="end"><div class="abs" id="word" style="left:720px;top:318px;font-size:330px;line-height:1;font-weight:900;letter-spacing:-.065em">Fasti</div><div class="abs" id="tag" style="left:738px;top:660px;font-size:84px;font-weight:700">The days you’re open.</div><div class="abs" id="url" style="left:740px;top:780px;font-size:44px;font-weight:600;color:#ffd3cd;letter-spacing:-.02em">eyver.top/fasti</div></section>
+<svg id="hands" class="clock" viewBox="0 0 200 200"></svg><svg id="hands2" class="clock" viewBox="0 0 200 200"></svg>
+<svg id="F" class="abs" viewBox="0 0 100 100"><path fill="#fff" fill-rule="evenodd" d="M20 6h60a14 14 0 0 1 14 14v60a14 14 0 0 1-14 14H20A14 14 0 0 1 6 80V20A14 14 0 0 1 20 6zM31 24v55h17V60h26V46H48V39h46V24z"/></svg>
+<script>
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,out=x=>1-(1-x)**4,inn=x=>x**3,mix=(a,b,k)=>a+(b-a)*k,back=x=>x<=0?0:x>=1?1:1+2.3*(x-1)**3+1.3*(x-1)**2;
+const DUR=window.DUR=22;
+/* 120 beats a minute: everything lands on a half second */
+const K=window.K={msgs:[0,1,1.75,2.25,2.75,3.25,3.625,4],turn:5,type:[6,7.25],lift:8,open:10,drag:[11.5,13],ai:14,ask:[14.25,15.75],answer:16.5,check:17,end:18.5,loop:21.4};
+const M=[['r','Call tomorrow at 3?'],['l','3 your time or mine?'],['r','mine. wait, where are you'],['l','Madrid this week'],['r','so… 9?'],['l','9 is dinner'],['r','Thursday?'],['l','3 whose time??']];
+$('#stack').innerHTML=M.map(([c,x])=>`<div class="bub ${c}">${x}</div>`).join('');const bubs=[...document.querySelectorAll('.bub')];
+const X=i=>6+i*273.4,Y=r=>1080-3*180-2+r*180;
+$('#grid').innerHTML=Array.from({length:21},(_,i)=>{const n=11+i,c=i%7,r=Math.floor(i/7);return `<div class="day${c<5&&i?' o':''}" style="left:${X(c)}px;top:${Y(r)}px"><small>${r?'':['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][c]}</small><b>${n}</b></div>`}).join('')+`<div class="day" id="pick"><small>Wed</small><b>13</b><i>3:00 PM</i></div>`;
+const days=[...document.querySelectorAll('.day:not(#pick)')],pick=$('#pick');
+const hand=(k,l)=>`<path class="${k}" d="M-12 0L-6.5 ${-l}H6.5L12 0A12 12 0 0 1 -12 0Z"/>`;
+for(const s of['#hands','#hands2'])$(s).innerHTML=Array.from({length:12},(_,i)=>`<path class="tick" d="M100 4V${i%3?11:18}" transform="rotate(${i*30} 100 100)"/>`).join('')+`<g transform="translate(100 100)"><g class="g">${hand('h',50)}${hand('m',80)}<circle r="4.4"/></g></g>`;
+const put=(s,{x,y,w,min,ang,c,hole,o=1,ticks=1,g=0})=>{const e=$(s);e.style.opacity=o;e.style.left=x-w/2+'px';e.style.top=y-w/2+'px';e.style.width=e.style.height=w+'px';e.style.color=c;const a=ang??[min/2,min*6];e.querySelector('.h').setAttribute('transform',`rotate(${a[0]})`);e.querySelector('.m').setAttribute('transform',`rotate(${a[1]})`);e.querySelector('circle').setAttribute('fill',hole);e.querySelectorAll('.tick').forEach(k=>k.style.opacity=ticks);e.querySelector('.g').setAttribute('transform',`translate(${-9*g} ${38*g}) scale(${1+.18*g})`)};
+const says=m=>{m=Math.round(m/15)*15;const h=Math.floor(m/60)%24;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+window.listo=Promise.all(['500','700','900'].map(w=>document.fonts.load(w+' 100px A'))).then(()=>{if(!document.fonts.check('900 100px A'))throw Error('no font')});
+const show=(s,on)=>$(s).style.display=on?'block':'none';
+function chat(t){ // the pile grows from below; each message pushes the others up
+ const n=M.length-1,pile=out(u(t,K.msgs[1],K.msgs[4]+.3));let y=mix(465,830,pile);const base=y;const gap=34,h=150;for(let i=M.length-1;i>=0;i--){const k=i?out(u(t,K.msgs[i],K.msgs[i]+.3)):1,b=bubs[i];b.style.top=y+'px';b.style.opacity=i?u(t,K.msgs[i],K.msgs[i]+.08):1;b.style.transform=`scale(${i?mix(.7,1,back(u(t,K.msgs[i],K.msgs[i]+.3))):1}) rotate(${i?(1-k)*(i%2?-3:3):0}deg)`;y-=(h+gap)*(i?k:0)}
+ const z=io(u(t,4.35,4.95));$('#stack').style.transformOrigin='150px 905px';$('#stack').style.transform=`translate(${z*60}px,${z*-300}px) scale(${1+z*1.5})`;bubs.forEach((b,i)=>{if(i<n&&z>0)b.style.opacity=1-u(z,0,.6)})}
+window.render=t=>{
+ const again=t>=K.loop,T=again?0:t,wipe=again?io(u(t,K.loop,DUR-.04)):1;
+ show('#chat',t<K.turn+.5||again);show('#cal',t>=K.turn&&t<K.open+.6);show('#zones',t>=K.open&&t<K.ai+.5);show('#ai',t>=K.ai&&t<K.end+.5);show('#end',t>=K.end);
+ $('#chat').style.zIndex=again?20:1;$('#chat').style.clipPath=again?`inset(${(1-wipe)*100}% 0 0 0)`:'none';chat(T);
+ /* calendar */
+ if(t>=K.turn&&t<K.open+.6){const w=io(u(t,K.turn-.02,K.turn+.45));$('#cal').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  days.forEach((d,i)=>{const k=out(u(t,K.turn+.2+i*.028,K.turn+.75+i*.028));d.style.transform=`translateY(${(1-k)*220}px)`;d.style.opacity=k});
+  const f=out(u(t,K.turn+.5,K.turn+1));$('#field').style.transform=`translateY(${(1-f)*-280}px)`;
+  const s='tomorrow at 3',n=Math.round(u(t,...K.type)*s.length);$('#typed').textContent=s.slice(0,n);$('#caret').style.opacity=t<K.lift&&(n&&n<s.length||Math.floor(t*2)%2===0)?1:0;
+  const c=out(u(t,K.turn+1,K.turn+1.5));$('#cap1').style.transform=`translateY(${(1-c)*60}px)`;$('#cap1').style.opacity=c;
+  const l=back(u(t,K.lift,K.lift+.4)),g=io(u(t,K.open-.1,K.open+.5)),x=mix(X(2),0,g),y=mix(Y(0)-16*l,0,g),W=mix(270,1920,g),H=mix(176,1080,g);
+  Object.assign(pick.style,{display:t>=K.lift?'block':'none',left:x+'px',top:y+'px',width:W+'px',height:H+'px',borderRadius:mix(26,0,g)+'px',transform:`scale(${mix(mix(.92,1.12,l),1,g)})`,boxShadow:`0 ${40*l}px ${80*l}px -26px #2a0503c0`,zIndex:3});for(const q of pick.children)q.style.opacity=1-u(t,K.open-.1,K.open+.12)}
+ /* two clocks */
+ const min=t<K.drag[0]?900:Math.round(mix(900,600,io(u(t,...K.drag)))/15)*15,smooth=mix(900,600,io(u(t,...K.drag)));
+ if(t>=K.open&&t<K.ai+.5){$('#zones').style.opacity=u(t,K.open+.4,K.open+.5);const b=out(u(t,K.open+.75,K.open+1.25));$('#hB').style.transform=`translateY(${(1-b)*560}px)`;const nightB=mix(1,0,u(smooth,1080-360+0,1200-360));const dark=u(smooth,690,800);
+  $('#hB').style.background=`color-mix(in srgb,#171210 ${dark*100}%,#f0cfca)`;$('#hB').style.color=dark>.5?'#f6eeec':'#5c0f0b';$('#hA').style.color='#a3201a';
+  $('#hA .big').textContent=says(min);$('#hB .big').textContent=says(min+360);$('#hA .who').style.opacity=$('#hA .big').style.opacity=out(u(t,K.open+.45,K.open+.8))}
+ /* the one clock that crosses the whole film */
+ const turn=mix(0,900,io(u(t,K.lift-.1,K.lift+.7)));const g=io(u(t,K.open,K.open+.6)),ck=back(u(t,K.check,K.check+.5)),toF=io(u(t,K.end,K.end+.5));
+ let c={o:0,x:0,y:0,w:10,min:0,c:'#fff',hole:'#fff'};
+ if(t>=K.turn+.45&&t<K.open)c={x:1590,y:260,w:380*out(u(t,K.turn+.45,K.turn+.95))+1,min:turn,c:'#fff',hole:'#a3201a'};
+ else if(t>=K.open&&t<K.ai)c={x:mix(1590,370,g),y:mix(260,270,g),w:mix(380,400,g),min:smooth,c:g<.35?'#fff':'#a3201a',hole:g<.35?'#a3201a':'#fff',o:g<.35?1-u(g,.1,.3):u(g,.35,.6)};
+ else if(t>=K.answer&&t<K.end+.5){const a=back(u(t,K.answer,K.answer+.4)),cx=mix(120+240,430,toF),cy=mix(420+235,540,toF);c={x:cx,y:cy,w:mix(300*mix(.6,1,a),430,toF),ang:[mix(300,328,ck),mix(0,32,ck)],c:toF>.4?'#fff':'#a3201a',hole:toF>.4?'#a3201a':'#fff',ticks:1-ck,g:ck,o:u(t,K.answer,K.answer+.1)*(1-u(t,K.end+.3,K.end+.5))}}
+ put('#hands',c);$('#hands').style.zIndex=5;
+ const bb=t>=K.open+.75&&t<K.ai;put('#hands2',bb?{x:370,y:810+(1-out(u(t,K.open+.75,K.open+1.25)))*560,w:400,min:smooth+360,c:smooth>750?'#f6eeec':'#5c0f0b',hole:smooth>750?'#171210':'#f0cfca'}:{o:0,x:0,y:0,w:10,min:0,c:'#fff',hole:'#fff'});$('#hands2').style.zIndex=5;
+ /* assistant */
+ if(t>=K.ai&&t<K.end+.5){$('#ai').style.clipPath=`inset(0 0 0 ${(1-io(u(t,K.ai-.02,K.ai+.4)))*100}%)`;const s='Book Ana tomorrow at 10',n=Math.round(u(t,...K.ask)*s.length),m=$('#me');m.textContent=s.slice(0,Math.max(1,n));m.style.opacity=u(t,K.ask[0],K.ask[0]+.1);m.style.transform=`scale(${mix(.8,1,back(u(t,K.ask[0],K.ask[0]+.35)))})`;
+  const a=back(u(t,K.answer,K.answer+.4));$('#it').style.opacity=u(t,K.answer,K.answer+.1);$('#it').style.transform=`scale(${mix(.8,1,a)})`;['#it1','#it2','#it3'].forEach((q,i)=>{const k=out(u(t,K.answer+.15+i*.12,K.answer+.6+i*.12));$(q).style.opacity=k;$(q).style.transform=`translateX(${(1-k)*50}px)`})}
+ /* close */
+ if(t>=K.end){const r=io(u(t,K.end,K.end+.5));$('#end').style.clipPath=`circle(${r*2100}px at 360px 655px)`;$('#end').style.zIndex=4;[['#word',.5],['#tag',1],['#url',1.5]].forEach(([q,d])=>{const k=out(u(t,K.end+d,K.end+d+.45));$(q).style.opacity=k;$(q).style.transform=`translateY(${(1-k)*70}px)`})}
+ const f=back(u(t,K.end+.32,K.end+.75)),F=$('#F');Object.assign(F.style,{left:'190px',top:'300px',width:'480px',opacity:t>=K.end+.32?u(t,K.end+.32,K.end+.45):0,transform:`scale(${mix(.7,1,f)})`,zIndex:6});
+};
+</script></html>

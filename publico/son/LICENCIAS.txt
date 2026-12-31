@@ -1,0 +1,3 @@
+tic.mp3      Clock tick (sfx-library), CC0 1.0
+madera.mp3   impactWood_light_000, Kenney Impact Sounds (kenney.nl), CC0 1.0
+campana.mp3  impactBell_heavy_001, Kenney Impact Sounds (kenney.nl), CC0 1.0

@@ -171,8 +171,8 @@ firebase deploy --only hosting
 
 - Название происходит от *dies fasti* — дней, когда римляне могли обращаться в суд. В 304 году до н. э. Гней Флавий [опубликовал их список](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5).
 - Шрифт: [Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt). Стеклянная панель: [liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- Звуки: тиканье часов из sfx-library и два удара от [Kenney](https://kenney.nl), [CC0](publico/son/LICENCIAS.txt).
-- Музыка фильма: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена, обработана фильтром и сведена с эффектами.
+- Звуки: тиканье часов из sfx-library и два удара от [Kenney](https://kenney.nl), [CC0](publico/son/NOTICE.txt).
+- Музыка фильма: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена, обработана фильтром и сведена с голосом и эффектами. Закадровый голос создан в ElevenLabs.
 
 ## Star History
 

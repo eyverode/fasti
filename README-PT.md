@@ -171,8 +171,8 @@ Avisos de falhas, ideias e correções são bem-vindos: leia [CONTRIBUTING.md](C
 
 - O nome vem dos *dies fasti*, os dias em que os romanos podiam ir à justiça. Em 304 a.C., Cneu Flávio [publicou a lista](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5).
 - Fonte: [Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt). Barra de vidro: [liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- Sons: um tique de relógio da sfx-library e dois impactos de [Kenney](https://kenney.nl), [CC0](publico/son/LICENCIAS.txt).
-- Música do filme: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), encurtada, filtrada e mixada com efeitos.
+- Sons: um tique de relógio da sfx-library e dois impactos de [Kenney](https://kenney.nl), [CC0](publico/son/NOTICE.txt).
+- Música do filme: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), encurtada, filtrada e mixada com voz e efeitos. Narração feita com ElevenLabs.
 
 ## Star History
 

@@ -171,8 +171,8 @@ firebase deploy --only hosting
 
 - 名前は、ローマ人が裁判を起こせた日 *dies fasti* に由来します。紀元前304年、グナエウス・フラウィウスが[その一覧を公開しました](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5)。
 - フォント: [Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt)。ガラスのバー: [liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt)。
-- 効果音: sfx-library の時計の音と [Kenney](https://kenney.nl) の打撃音2つ、[CC0](publico/son/LICENCIAS.txt)。
-- 映像の音楽: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。短く編集し、フィルターをかけ、効果音を重ねました。
+- 効果音: sfx-library の時計の音と [Kenney](https://kenney.nl) の打撃音2つ、[CC0](publico/son/NOTICE.txt)。
+- 映像の音楽: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。短く編集し、フィルターをかけ、声と効果音を重ねました。ナレーションは ElevenLabs で作成しました。
 
 ## Star History
 

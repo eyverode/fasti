@@ -1,0 +1,110 @@
+{
+ "titulo": "Fasti, English voice-over",
+ "voz": {
+  "modo": "off",
+  "confirmado": "English voice only (2026-12-31)",
+  "idioma": "en",
+  "modelo": "eleven_v4",
+  "formato": "mp3_44100_128",
+  "ajustes": {
+   "stability": 0.45,
+   "similarity": 0.75
+  }
+ },
+ "pronuncia": {
+  "Fasti": "FAHS-tee"
+ },
+ "reparto": {
+  "V": {
+   "voice_id": "dXtC3XhB9GtPusIpNtQx",
+   "origen": "biblioteca",
+   "caracter": "persuasive, friendly"
+  }
+ },
+ "escenas": [
+  {
+   "id": "e1",
+   "t": [
+    0.3,
+    4.6
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Whose three o'clock? Eight messages, and still no call.",
+     "direccion": "wry, a little tired"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "t": [
+    5.3,
+    9.7
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Just say when, and the day finds its place.",
+     "direccion": "clear, relieved"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "t": [
+    10.2,
+    13.7
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "You each see your own time.",
+     "direccion": "calm, assured"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "t": [
+    14.1,
+    16.4
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Tell your assistant to book it.",
+     "direccion": "light, easy"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "t": [
+    16.6,
+    18.6
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Booked, for both of you.",
+     "direccion": "satisfied"
+    }
+   ]
+  },
+  {
+   "id": "e6",
+   "t": [
+    19.0,
+    21.6
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Fasti. The days you're open.",
+     "direccion": "warm, inviting"
+    }
+   ]
+  }
+ ]
+}

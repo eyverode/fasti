@@ -171,8 +171,8 @@ Bug reports, ideas and fixes are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md
 
 - The name comes from the *dies fasti*, the days when Romans could go to court. In 304 BC Gnaeus Flavius [published the list](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5).
 - Font: [Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt). Glass bar: [liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- Sounds: a clock tick from sfx-library and two impacts by [Kenney](https://kenney.nl), [CC0](publico/son/LICENCIAS.txt).
-- Music of the film: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened, filtered and mixed with effects.
+- Sounds: a clock tick from sfx-library and two impacts by [Kenney](https://kenney.nl), [CC0](publico/son/NOTICE.txt).
+- Music of the film: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened, filtered and mixed with voice and sound effects. Narration made with ElevenLabs.
 
 ## Star History
 

@@ -136,5 +136,5 @@ for (const f of ['cuando.mjs', 'horas.mjs']) copyFileSync(at('src/' + f), at('do
 writeFileSync(at('docs/app/cuando.js'), read('src/cuando.mjs').replace('./horas.mjs', './horas.js'));
 writeFileSync(at('docs/app/sonido.js'), read('publico/sonido.js').replace('`/son/${n}.mp3`', 'new URL(`../son/${n}.mp3`, import.meta.url)').replaceAll("'sonido'", "'fastiSound'"));
 copyFileSync(at('publico/vidrio.js'), at('docs/app/vidrio.js'));
-for (const f of ['tic.mp3', 'madera.mp3', 'campana.mp3', 'LICENCIAS.txt']) copyFileSync(at('publico/son/' + f), at('docs/son/' + f));
+for (const f of ['tic.mp3', 'madera.mp3', 'campana.mp3', 'NOTICE.txt']) copyFileSync(at('publico/son/' + f), at('docs/son/' + f));
 for (const [a, b] of [['albert-sans.woff2', 'albert-sans.woff2'], ['OFL-albert-sans.txt', 'albert-sans-OFL.txt'], ['icono.svg', 'icon.svg'], ['icono-180.png', 'icon-180.png']]) copyFileSync(at('publico/' + a), at('docs/' + b));

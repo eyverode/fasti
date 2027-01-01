@@ -171,8 +171,8 @@ Fehlerberichte, Ideen und Korrekturen sind willkommen: siehe [CONTRIBUTING.md](C
 
 - Der Name kommt von den *dies fasti*, den Tagen, an denen Römer vor Gericht gehen konnten. 304 v. Chr. [veröffentlichte](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5) Gnaeus Flavius die Liste.
 - Schrift: [Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt). Glasleiste: [liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- Klänge: ein Uhrticken aus sfx-library und zwei Schläge von [Kenney](https://kenney.nl), [CC0](publico/son/LICENCIAS.txt).
-- Filmmusik: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt, gefiltert und mit Effekten gemischt.
+- Klänge: ein Uhrticken aus sfx-library und zwei Schläge von [Kenney](https://kenney.nl), [CC0](publico/son/NOTICE.txt).
+- Filmmusik: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt, gefiltert und mit Stimme und Effekten gemischt. Sprecherstimme mit ElevenLabs erzeugt.
 
 ## Star History
 

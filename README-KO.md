@@ -171,8 +171,8 @@ firebase deploy --only hosting
 
 - 이름은 로마인이 재판을 할 수 있던 날인 *dies fasti*에서 왔습니다. 기원전 304년 그나이우스 플라비우스가 [그 목록을 공개했습니다](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5).
 - 글꼴: [Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt). 유리 막대: [liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
-- 소리: sfx-library의 시계 소리와 [Kenney](https://kenney.nl)의 타격음 두 개, [CC0](publico/son/LICENCIAS.txt).
-- 영상 음악: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 길이를 줄이고 필터를 적용해 효과음과 섞었습니다.
+- 소리: sfx-library의 시계 소리와 [Kenney](https://kenney.nl)의 타격음 두 개, [CC0](publico/son/NOTICE.txt).
+- 영상 음악: “Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 길이를 줄이고 필터를 적용해 음성 및 효과음과 섞었습니다. 내레이션은 ElevenLabs로 만들었습니다.
 
 ## Star History
 

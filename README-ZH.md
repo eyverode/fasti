@@ -171,8 +171,8 @@ firebase deploy --only hosting
 
 - 名称来自 *dies fasti*，即罗马人可以上法庭的日子。公元前 304 年，格奈乌斯·弗拉维乌斯[公布了这份名单](https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/9.46.1-10.1.5)。
 - 字体：[Albert Sans](https://github.com/usted/Albert-Sans), [OFL](publico/OFL-albert-sans.txt)。玻璃导航栏：[liquid-glass](https://github.com/tombanaszek1-sketch/liquid-glass-skill), tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt)。
-- 声音：sfx-library 的时钟滴答声和 [Kenney](https://kenney.nl) 的两个敲击声，[CC0](publico/son/LICENCIAS.txt)。
-- 影片音乐：“Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过剪短、滤波并与音效混合。
+- 声音：sfx-library 的时钟滴答声和 [Kenney](https://kenney.nl) 的两个敲击声，[CC0](publico/son/NOTICE.txt)。
+- 影片音乐：“Digital Lemonade”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过剪短、滤波并与旁白和音效混合。旁白由 ElevenLabs 制作。
 
 ## Star History
 

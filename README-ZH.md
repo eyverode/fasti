@@ -74,6 +74,7 @@
 
 **给你**
 - 一个面板，管理预约、开放时间、休息日和预约类型（目前为西班牙语）
+- 一步连接 Google Meet：每种预约都有自己的会议室，只有预约的人能看到链接
 - 同一时刻的两个预约不可能都成功：检查和保存是同一步
 
 ## 演示
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` 是 32 个随机字符，`DUENO` 是可以打开面板的 Google 邮箱，`FORMSPREE` 可选：用来通知你有新预约的表单。
+
+使用 **Conectar Google Meet** 按钮前，请在你的 Firebase 项目中启用 [Google Meet API](https://console.cloud.google.com/apis/library/meet.googleapis.com)。它只请求创建会议室的权限。同一种预约共用一个会议室；一年无人使用的会议室可能会被 Google 停用。
 
 ## 嵌入你的网站
 

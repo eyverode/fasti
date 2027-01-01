@@ -74,6 +74,7 @@
 
 **Para você**
 - Um painel com seus compromissos, horários, dias fechados e tipos de compromisso (por enquanto em espanhol)
+- Conecte o Google Meet em uma etapa: cada tipo de compromisso tem sua sala, e só quem reservou vê o link
 - Duas reservas no mesmo instante não podem ganhar as duas: conferir e salvar é uma etapa só
 
 ## Demonstração
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` são 32 caracteres aleatórios, `DUENO` é o e-mail do Google que pode abrir o painel e `FORMSPREE` é opcional: o formulário que avisa você de novos compromissos.
+
+O botão **Conectar Google Meet** precisa da [API do Google Meet](https://console.cloud.google.com/apis/library/meet.googleapis.com) ativada no seu projeto do Firebase. Ele só pede permissão para criar salas. Quem reserva o mesmo tipo de compromisso usa a mesma sala, e o Google pode desativar uma sala que ninguém use por um ano.
 
 ## Coloque no seu site
 

@@ -74,6 +74,7 @@
 
 **Pour vous**
 - Un panneau avec vos rendez-vous, vos horaires, vos jours fermés et vos types de rendez-vous (en espagnol pour l’instant)
+- Google Meet se connecte en une étape : chaque type de rendez-vous a sa salle, et seules les personnes qui ont réservé voient le lien
 - Deux réservations au même instant ne peuvent pas gagner toutes les deux : vérifier et enregistrer ne font qu’une étape
 
 ## Démo
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` : 32 caractères au hasard ; `DUENO` : l’adresse Google qui peut ouvrir le panneau ; `FORMSPREE`, facultatif : le formulaire qui vous prévient des nouveaux rendez-vous.
+
+Le bouton **Conectar Google Meet** nécessite l’[API Google Meet](https://console.cloud.google.com/apis/library/meet.googleapis.com) activée dans votre projet Firebase. Il demande seulement l’autorisation de créer des salles. Les rendez-vous du même type partagent la même salle, et Google peut retirer une salle inutilisée pendant un an.
 
 ## L’intégrer à votre site
 

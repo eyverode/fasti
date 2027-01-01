@@ -2,7 +2,7 @@ import { h, $, $$, api, sesion, fmt, diaEn, minutosDia, hora, ciudad, dialogo } 
 import { svgGlass } from './vidrio.js';
 import { LOGO, SIGNO, reloj, mueve } from './marca.js';
 const app = $('#app'), DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-const ERR = { cuenta: 'Esa cuenta no es la de esta agenda.', ventana: 'El navegador cerró la ventana de Google. Permite las ventanas emergentes y vuelve a probar.', demasiados: 'Demasiados intentos. Espera un rato.', red: 'No hay conexión. No se ha guardado nada.', horario: 'Revisa las horas: van de menos a más, sin cruzarse, como 09:00.', direccion: 'La dirección lleva solo minúsculas, números y guiones, y no se repite.', enlace: 'El enlace debe empezar por https://', nombre: 'Falta un nombre.', sesion: 'Esa cuenta no es la de esta agenda.', minutos: 'La duración va de 5 a 480 minutos.', paso: 'El salto entre horas va de 5 a 480 minutos.', descanso: 'El descanso va de 0 a 240 minutos.', antelacion: 'El aviso previo va de 0 a 720 horas.', dias: 'Se puede abrir la agenda de 1 a 90 días.' };
+const ERR = { apagada: 'Falta activar la API de Google Meet en el proyecto de Google Cloud. Si acabas de hacerlo, espera unos minutos.', meet: 'Google no dejó crear la sala. Vuelve a probar y acepta el permiso de Meet.', cuenta: 'Esa cuenta no es la de esta agenda.', ventana: 'El navegador cerró la ventana de Google. Permite las ventanas emergentes y vuelve a probar.', demasiados: 'Demasiados intentos. Espera un rato.', red: 'No hay conexión. No se ha guardado nada.', horario: 'Revisa las horas: van de menos a más, sin cruzarse, como 09:00.', direccion: 'La dirección lleva solo minúsculas, números y guiones, y no se repite.', enlace: 'El enlace debe empezar por https://', nombre: 'Falta un nombre.', sesion: 'Esa cuenta no es la de esta agenda.', minutos: 'La duración va de 5 a 480 minutos.', paso: 'El salto entre horas va de 5 a 480 minutos.', descanso: 'El descanso va de 0 a 240 minutos.', antelacion: 'El aviso previo va de 0 a 720 horas.', dias: 'Se puede abrir la agenda de 1 a 90 días.' };
 const error = (x) => ERR[x.message] ?? 'Algo falló. Vuelve a probar.';
 let p = null, sucio = false, mes = '';
 const clon = (x) => structuredClone(x);
@@ -11,6 +11,13 @@ const clon = (x) => structuredClone(x);
 const FB = 'https://www.gstatic.com/firebasejs/12.10.0/firebase-', CONF = { apiKey: 'AIzaSyBE4gbmkTbatL-4lBxjGDS0lPXQQahI6r8', authDomain: 'fastihq.firebaseapp.com', projectId: 'fastihq', appId: '1:517171572300:web:9a3cb561ed681db0410ee9' };
 let fb, auth;
 async function cuenta() { const [a, m] = await Promise.all([import(`${FB}app.js`), import(`${FB}auth.js`)]); fb = m; auth = m.getAuth(a.initializeApp(CONF)); await auth.authStateReady(); sesion.token = () => auth.currentUser?.getIdToken(); }
+
+// Una sala de Meet por tipo de cita. El permiso solo deja crear salas, y su token no se guarda ni sale de este navegador.
+async function salas(tipos) {
+  const g = new fb.GoogleAuthProvider(); g.addScope('https://www.googleapis.com/auth/meetings.space.created'); g.setCustomParameters({ login_hint: auth.currentUser.email });
+  const t = fb.GoogleAuthProvider.credentialFromResult(await fb.reauthenticateWithPopup(auth.currentUser, g))?.accessToken;
+  for (const x of tipos) { const r = await fetch('https://meet.googleapis.com/v2/spaces', { method: 'POST', headers: { authorization: `Bearer ${t}`, 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(15000) }); const d = await r.json(); if (!r.ok) throw new Error(JSON.stringify(d).includes('SERVICE_DISABLED') ? 'apagada' : 'meet'); x.enlace = d.meetingUri; }
+}
 
 function entrar(msj = '') {
   app.className = 'entrar'; app.innerHTML = h`${SIGNO}<h1>Tu agenda</h1><p class="nota">Entra con la cuenta de Google de esta agenda.</p><p class="mal" role="alert">${msj}</p><div><button type="button" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.300-.2-2H12v3.900h5.400a4.600 4.600 0 0 1-2 3v2.500h3.200c1.900-1.700 3-4.300 3-7.400zM12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.6-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22zM6.400 14a6 6 0 0 1 0-3.900V7.500H3.100a10 10 0 0 0 0 9zM12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.500L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg>Continuar con Google</button></div>`.html; app.removeAttribute('aria-busy'); $('.b').focus();
@@ -38,13 +45,13 @@ function calendario() {
 const semana = () => [1, 2, 3, 4, 5, 6, 0].map((d) => { const l = p.ajustes.horario[d] ?? []; return h`<div><b>${DIAS[d]}</b><div class="fila">${l.length ? '' : h`<span class="nota">Cerrado</span>`}${l.map((x, i) => h`<span class="tr"><input data-t="${d}.${i}.0" value="${x[0]}" inputmode="numeric" aria-label="${DIAS[d]}, desde"><span>a</span><input data-t="${d}.${i}.1" value="${x[1]}" inputmode="numeric" aria-label="${DIAS[d]}, hasta"><button type="button" class="fl" data-quita="${d}.${i}" aria-label="Quitar este tramo del ${DIAS[d]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`)}<button type="button" class="enl" data-mas="${d}">Añadir horas</button></div></div>`; });
 const num = (i, k, n, v) => h`<label>${n}<input data-n="${i}.${k}" inputmode="numeric" value="${v}"></label>`;
 const tipo = (x, i) => h`<div class="tipo"><div class="dos"><label>Nombre<input data-x="${i}.nombre" maxlength="80" value="${x.nombre}"></label><label>Dirección<input data-x="${i}.id" maxlength="40" value="${x.id}" autocapitalize="none" spellcheck="false"></label></div>
-  <label>Enlace de la llamada<small>Meet, Zoom o el que uses. Solo lo ve quien ya reservó.</small><input data-x="${i}.enlace" type="url" value="${x.enlace}" placeholder="https://"></label>
+  <label>Enlace de la llamada<small>Meet, Zoom o el que uses. Solo lo ve quien ya reservó.</small><input data-x="${i}.enlace" type="url" value="${x.enlace}" placeholder="https://"></label><div><button type="button" class="enl" data-meet="${i}">${x.enlace ? 'Cambiarlo por una sala nueva de Google Meet' : 'Crear sala de Google Meet'}</button></div>
   <label>Nombre en inglés<small>Opcional</small><input data-x="${i}.ingles" maxlength="80" value="${x.ingles ?? ''}"></label>
   <label>Descripción<textarea data-x="${i}.descripcion" maxlength="600">${x.descripcion}</textarea></label>
   <div class="tres">${num(i, 'minutos', 'Dura (min)', x.minutos)}${num(i, 'descanso', 'Descanso después (min)', x.descanso)}${num(i, 'antelacion', 'Aviso previo (horas)', x.antelacion / 60)}${num(i, 'dias', 'Abierta (días)', x.dias)}</div>
   <div class="fila"><a class="enl" href="/${x.id}" target="_blank">Ver la página</a><button type="button" class="enl" data-copia="${x.id}">Copiar enlace</button><button type="button" class="enl" data-activo="${i}">${x.activo ? 'Ocultar' : 'Volver a mostrar'}</button>${p.tipos.length > 1 && h`<button type="button" class="b q" data-borra="${i}">Eliminar</button>`}</div></div>`;
 function pinta() {
-  const y = scrollY, faltan = [!p.avisos && 'Los avisos por correo están sin conectar: mira aquí las citas nuevas.', p.tipos.some((x) => x.activo && !x.enlace) && 'Falta el enlace de la llamada en un tipo de cita.', !Object.keys(p.ajustes.horario).length && 'No tienes ninguna hora abierta: nadie puede reservar.'].filter(Boolean);
+  const y = scrollY, faltan = [!p.avisos && 'Los avisos por correo están sin conectar: mira aquí las citas nuevas.', p.tipos.some((x) => x.activo && !x.enlace) && h`<p>Falta el enlace de la llamada. Con Google Meet queda puesto en un paso.</p><button type="button" class="b" data-meet="">Conectar Google Meet</button>`, !Object.keys(p.ajustes.horario).length && 'No tienes ninguna hora abierta: nadie puede reservar.'].filter(Boolean);
   const sig = p.citas.find((c) => c.estado === 'activa' && c.fin > Date.now());
   app.innerHTML = h`<header class="cab">${LOGO}</header><nav class="nav" aria-label="Secciones"><a href="#citas">Citas</a><a href="#horario">Horario</a><a href="#tipos">Tipos</a><a href="#ia">IA</a></nav>
    <section id="citas"><div class="prox"><h1>${(() => { const n = p.citas.filter((c) => c.estado === 'activa' && c.fin > Date.now()).length; return n ? `${n} ${n === 1 ? 'cita' : 'citas'} por delante` : 'Agenda libre'; })()}</h1>${reloj()}</div>${faltan.length ? h`<ul class="aviso">${faltan.map((x) => h`<li>${x}</li>`)}</ul>` : ''}${listaCitas()}
@@ -80,6 +87,11 @@ app.addEventListener('click', async (ev) => {
   if (d.activo) { p.tipos[d.activo].activo = !p.tipos[d.activo].activo; cambia(true); }
   if (d.borra) { p.tipos.splice(d.borra, 1); cambia(true); }
   if ('nuevo' in d) { let n = 30; while (p.tipos.some((x) => x.id === `${n}min`)) n += 15; p.tipos.push({ ...clon(p.tipos[0]), id: `${n}min`, nombre: `Llamada de ${n} minutos`, ingles: `${n}-minute call`, descripcion: '', minutos: n, paso: n, activo: true }); cambia(true); }
+  if ('meet' in d) {
+    b.disabled = true; const limpio = !sucio;
+    try { await salas(d.meet ? [p.tipos[d.meet]] : p.tipos.filter((x) => x.activo && !x.enlace)); if (limpio) p.tipos = (await api('PUT', '/api/panel/tipos', { tipos: p.tipos })).tipos; else sucio = true; pinta(); }
+    catch (x) { b.disabled = false; if (x.code !== 'auth/cancelled-popup-request') dialogo(h`<h2>${/^auth\/popup/.test(x.code) ? ERR.ventana : x.code ? ERR.meet : error(x)}</h2><button type="button" class="b" data-v="">Cerrar</button>`); }
+  }
   if (d.copia) copia(b, `${location.origin}/${d.copia}`);
   if (d.ia === 'url') copia(b, p.ia);
   if (d.ia === 'publica') copia(b, p.ia.replace(/\/[0-9a-f]+$/, ''));

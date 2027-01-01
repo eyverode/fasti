@@ -74,6 +74,7 @@
 
 **Para ti**
 - Un panel con tus citas, tu horario, los días cerrados y los tipos de cita (en español por ahora)
+- Conecta Google Meet en un paso: cada tipo de cita tiene su sala, y el enlace solo lo ve quien reservó
 - Dos reservas a la vez no pueden ganar las dos: comprobar y guardar es un solo paso
 
 ## Demo
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` son 32 caracteres al azar, `DUENO` es el correo de Google que puede abrir el panel y `FORMSPREE` es opcional: el formulario que te avisa de las citas nuevas.
+
+El botón **Conectar Google Meet** necesita la [API de Google Meet](https://console.cloud.google.com/apis/library/meet.googleapis.com) activada en tu proyecto de Firebase. Solo pide permiso para crear salas. Quienes reservan el mismo tipo de cita comparten sala, y Google puede retirar una que nadie use en un año.
 
 ## Ponla en tu web
 

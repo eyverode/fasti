@@ -87,7 +87,7 @@ dialog h2{font-size:22px;margin-bottom:10px}dialog .fila{margin-top:22px}.fila{d
 .lg-css-glass{backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
 @media(prefers-reduced-transparency:reduce){.nav{background:var(--hoja);backdrop-filter:none!important}}
 .panel section{scroll-margin-top:96px;display:grid;gap:22px}.panel section>h1,.panel section>h2,.prox h1{font-size:clamp(32px,4.6vw,60px);letter-spacing:-.05em}.panel .cab{position:absolute;inset:0 0 auto;max-width:1080px}.prox{display:flex;align-items:center;justify-content:space-between;gap:24px}.prox .rel{width:clamp(96px,15vw,170px);flex:none}
-.aviso{background:var(--suave);border-radius:20px;padding:16px 20px}.aviso li+li{margin-top:8px}
+.aviso{background:var(--suave);border-radius:20px;padding:16px 20px}.aviso li+li{margin-top:8px}.aviso .b{margin-top:12px}
 .citas li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-top:1px solid var(--raya);align-items:start}.citas b{font-weight:600}.citas .h{font-weight:600;font-size:23px;letter-spacing:-.045em}.citas .no{text-decoration:line-through;color:var(--media)}.citas p{overflow-wrap:anywhere}
 .sem{display:grid}.sem>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--raya);align-items:center}.sem .tr{display:flex;align-items:center;gap:8px}.sem input{width:84px;text-align:center}.sem .fila{gap:10px 20px}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.tres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end}

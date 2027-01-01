@@ -74,6 +74,7 @@
 
 **나에게**
 - 예약, 운영 시간, 쉬는 날, 예약 종류를 관리하는 패널(현재 스페인어)
+- Google Meet를 한 번에 연결합니다. 예약 종류마다 전용 회의실이 생기고, 링크는 예약한 사람에게만 보입니다
 - 같은 순간의 두 예약이 모두 성공할 수 없습니다. 확인과 저장이 한 단계입니다
 
 ## 데모
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE`는 무작위 32자, `DUENO`는 패널을 열 수 있는 Google 주소, `FORMSPREE`는 선택 사항으로 새 예약을 알려 주는 양식입니다.
+
+**Conectar Google Meet** 버튼을 쓰려면 Firebase 프로젝트에서 [Google Meet API](https://console.cloud.google.com/apis/library/meet.googleapis.com)를 켜야 합니다. 회의실을 만드는 권한만 요청합니다. 같은 종류의 예약은 같은 회의실을 쓰며, 1년 동안 쓰지 않은 회의실은 Google이 없앨 수 있습니다.
 
 ## 내 웹사이트에 넣기
 

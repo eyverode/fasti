@@ -74,6 +74,7 @@
 
 **For you**
 - A panel with your bookings, your hours, days off and kinds of booking (in Spanish for now)
+- Connect Google Meet in one step: each kind of booking gets its own room, and only people who booked see the link
 - Two bookings at the same moment can’t both win: checking and saving are a single step
 
 ## Demo
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` is 32 random characters, `DUENO` is the Google address that may open the panel and `FORMSPREE` is optional: the form that emails you about new bookings.
+
+The **Connect Google Meet** button needs the [Google Meet API](https://console.cloud.google.com/apis/library/meet.googleapis.com) enabled in your Firebase project. It only asks for permission to create rooms. Everyone who books the same kind of call gets the same room, and Google may retire a room nobody uses for a year.
 
 ## Put it in your website
 

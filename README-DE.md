@@ -74,6 +74,7 @@
 
 **Für dich**
 - Ein Panel mit deinen Terminen, Zeiten, freien Tagen und Terminarten (vorerst auf Spanisch)
+- Google Meet in einem Schritt verbinden: Jede Terminart bekommt ihren eigenen Raum, und den Link sieht nur, wer gebucht hat
 - Zwei Buchungen im selben Moment können nicht beide gewinnen: Prüfen und Speichern ist ein einziger Schritt
 
 ## Demo
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` sind 32 zufällige Zeichen, `DUENO` ist die Google-Adresse, die das Panel öffnen darf, und `FORMSPREE` ist optional: das Formular, das dich über neue Termine benachrichtigt.
+
+Die Schaltfläche **Conectar Google Meet** braucht die aktivierte [Google Meet API](https://console.cloud.google.com/apis/library/meet.googleapis.com) in deinem Firebase-Projekt. Sie fragt nur nach der Erlaubnis, Räume zu erstellen. Alle Termine derselben Art nutzen denselben Raum, und Google kann einen Raum löschen, den ein Jahr lang niemand nutzt.
 
 ## In die eigene Website einbauen
 

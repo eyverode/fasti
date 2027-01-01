@@ -74,6 +74,7 @@
 
 **あなたへ**
 - 予約、受付時間、休業日、予約の種類を管理するパネル（現在はスペイン語のみ）
+- Google Meet を1ステップで接続。予約の種類ごとに専用の会議室ができ、リンクは予約した人にだけ表示されます
 - 同じ瞬間の2件の予約が両方通ることはありません。確認と保存は1つの処理です
 
 ## デモ
@@ -142,6 +143,8 @@ firebase deploy --only hosting
 ```
 
 `CLAVE` はランダムな32文字、`DUENO` はパネルを開ける Google アドレス、`FORMSPREE` は任意で、新しい予約を知らせるフォームです。
+
+**Conectar Google Meet** ボタンを使うには、Firebase プロジェクトで [Google Meet API](https://console.cloud.google.com/apis/library/meet.googleapis.com) を有効にします。求める権限は会議室の作成だけです。同じ種類の予約は同じ会議室を使い、1年間使われない会議室は Google が無効にすることがあります。
 
 ## 自分のサイトに組み込む
 
